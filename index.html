@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Una cartita para ti 💌</title>
+  <meta name="description" content="Una pequeña carta llena de cariño, corazones y brillitos." />
+  <style>
+    :root {
+      --pink-50: #fff8fc;
+      --pink-100: #ffeef7;
+      --pink-200: #ffd7e9;
+      --pink-300: #f8b6d2;
+      --pink-500: #df76a7;
+      --pink-700: #9d3d6c;
+      --ink: #61364c;
+      --cream: #fffdfd;
+      --shadow: 0 26px 70px rgba(167, 66, 113, .2);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.9) 0 4px, transparent 5px),
+        radial-gradient(circle at 86% 18%, rgba(255,255,255,.75) 0 3px, transparent 4px),
+        linear-gradient(135deg, #fff7fb 0%, #ffe8f2 50%, #fbd5e7 100%);
+      background-size: 170px 170px, 220px 220px, 100% 100%;
+      font-family: Georgia, 'Times New Roman', serif;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: '✦';
+      position: fixed;
+      z-index: 0;
+      color: rgba(255,255,255,.9);
+      font-size: clamp(1.4rem, 3vw, 2.4rem);
+      text-shadow: 0 0 18px #fff, 0 0 28px rgba(255, 151, 202, .85);
+      animation: twinkle 2.7s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    body::before { top: 16%; left: 8%; }
+    body::after { right: 8%; bottom: 15%; animation-delay: 1.1s; }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 30px 18px 48px;
+    }
+
+    .decor {
+      position: fixed;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      filter: drop-shadow(0 5px 8px rgba(173, 68, 117, .18));
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .decor.left { left: 16px; top: 20vh; transform: rotate(-8deg); }
+    .decor.right { right: 16px; top: 28vh; transform: rotate(8deg); }
+    .decor span { display: block; animation: floaty 3.4s ease-in-out infinite; }
+    .decor span:nth-child(2) { animation-delay: .55s; }
+    .decor span:nth-child(3) { animation-delay: 1.05s; }
+    .decor span:nth-child(4) { animation-delay: 1.55s; }
+
+    .hero {
+      max-width: 860px;
+      margin: 0 auto 24px;
+      padding: 16px 20px 0;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--pink-700);
+      font-size: .8rem;
+      font-weight: bold;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--pink-700);
+      font-size: clamp(2.3rem, 6vw, 4.8rem);
+      line-height: .98;
+      text-shadow: 0 4px 0 rgba(255,255,255,.7);
+    }
+
+    .subtitle {
+      max-width: 600px;
+      margin: 16px auto 0;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.55;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 34px;
+      background: rgba(255,255,255,.58);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .card::before {
+      content: '🎀  ✨  💕  ✨  🎀';
+      display: block;
+      padding: 13px 12px 10px;
+      border-bottom: 1px solid rgba(223,118,167,.16);
+      color: var(--pink-700);
+      font-size: 1.1rem;
+      letter-spacing: .35em;
+      text-align: center;
+    }
+
+    .letter {
+      padding: clamp(26px, 6vw, 56px);
+    }
+
+    .letter-intro {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 26px;
+      min-height: 300px;
+    }
+
+    .seal {
+      display: grid;
+      width: 116px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 8px solid #ffd9e8;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f79bc1, #d75c94);
+      color: white;
+      font-size: 3.1rem;
+      box-shadow: 0 10px 24px rgba(185, 64, 119, .24), inset 0 2px 10px rgba(255,255,255,.5);
+      transform: rotate(7deg);
+    }
+
+    .letter-kicker {
+      margin: 0 0 12px;
+      color: var(--pink-500);
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: var(--pink-700);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    .intro-copy {
+      max-width: 620px;
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.75;
+    }
+
+    .open-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding: 14px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e889b2, #c9578d);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-weight: bold;
+      box-shadow: 0 10px 20px rgba(189, 76, 128, .22);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .open-button:hover,
+    .open-button:focus-visible {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 26px rgba(189, 76, 128, .3);
+      outline: 3px solid rgba(223,118,167,.25);
+      outline-offset: 3px;
+    }
+
+    .open-button:active { transform: translateY(0); }
+
+    .reveal {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .85s cubic-bezier(.2,.8,.2,1), opacity .45s ease;
+    }
+
+    .reveal-inner { overflow: hidden; }
+
+    .card.is-open .reveal {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .card.is-open .seal { animation: seal-pop .7s ease both; }
+
+    .photo-frame {
+      margin: 6px 0 34px;
+      padding: 12px;
+      border: 1px solid #f2b4cf;
+      border-radius: 22px;
+      background: rgba(255,255,255,.86);
+      box-shadow: 0 14px 32px rgba(152, 61, 103, .15);
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      /* Se conserva la proporción original: no hay recorte ni retoque. */
+    }
+
+    .photo-caption {
+      margin: 12px 8px 2px;
+      color: #a95b7f;
+      font-size: .95rem;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .message {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(22px, 5vw, 42px);
+      border: 1px solid rgba(223,118,167,.28);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,249,252,.95), rgba(255,236,245,.88));
+      box-shadow: inset 0 1px 0 white;
+    }
+
+    .message p {
+      margin: 0 0 15px;
+      font-size: 1.12rem;
+      line-height: 1.8;
+    }
+
+    .message p:last-child { margin-bottom: 0; }
+    .signature { margin-top: 24px !important; color: var(--pink-700); font-size: 1.35rem !important; text-align: right; }
+
+    .footer-note {
+      margin: 26px 0 0;
+      color: #a45b7e;
+      font-size: .95rem;
+      text-align: center;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-11px) rotate(5deg); }
+    }
+
+    @keyframes twinkle {
+      from { opacity: .45; transform: scale(.84) rotate(0); }
+      to { opacity: 1; transform: scale(1.18) rotate(18deg); }
+    }
+
+    @keyframes seal-pop {
+      0% { transform: rotate(7deg) scale(1); }
+      45% { transform: rotate(-7deg) scale(1.15); }
+      100% { transform: rotate(7deg) scale(1); }
+    }
+
+    @media (max-width: 700px) {
+      .page-shell { padding-inline: 10px; }
+      .decor { position: absolute; opacity: .75; }
+      .decor.left { left: 4px; top: 180px; }
+      .decor.right { right: 4px; top: 350px; }
+      .letter-intro { grid-template-columns: 1fr; text-align: center; }
+      .seal { width: 86px; margin: 0 auto; font-size: 2.2rem; }
+      .intro-copy { margin-inline: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="decor left" aria-hidden="true">
+    <span>🎀</span><span>💗</span><span>✨</span><span>💕</span>
+  </div>
+  <div class="decor right" aria-hidden="true">
+    <span>💖</span><span>✨</span><span>🎀</span><span>💞</span>
+  </div>
+
+  <main class="page-shell">
+    <header class="hero">
+      <h1>Una cartita para voss 💌</h1>
+    </header>
+
+    <section class="card" id="carta" aria-label="Carta de presentación">
+      <div class="letter">
+        <div class="letter-intro">
+          <div>
+            <p class="letter-kicker">Para alguien muy especial</p>
+            <h2>Abri esta cartita jiji✨</h2>
+            <button class="open-button" type="button" aria-controls="contenido-carta" aria-expanded="false" id="openLetter">
+              <span aria-hidden="true">💖</span>
+              <span class="button-text">Abrir cartita</span>
+              <span aria-hidden="true">💖</span>
+            </button>
+          </div>
+          <div class="seal" aria-hidden="true">💌</div>
+        </div>
+
+        <div class="reveal" id="contenido-carta">
+          <div class="reveal-inner">
+            <div class="photo-frame">
+              <img src="./Tul_y_nacho_cosplay.jpg" alt="Ilustración de dos personas compartiendo un momento tierno" />
+              <p class="photo-caption">Una ayudita de nuestro amigo jere jijiji espero te guste (obviamente el hizo todo je *💕)</p>
+            </div>
+
+            <article class="message">
+              <p>Hola, mor 💗</p>
+              <p>Quería dejarte este dibujito que jere me habia dicho de hacer el mismo dia de nuestro 9no mes (recien lo pudo terminar) y sinceramente lo primero que pense fue en vos y yo de cosplay con nuestros mains&lt;3</p>
+              <p>Espero que se refleje bien los detallitos y obviamente el dibujo en general tmb he, se que ayer si tuvimos una discucion como las que teniamos antes, despues mas tarde quiero hablarlo obviamente para que quedemos bien pero ahora mismo te quiero hacer saber y sentir que si sos mi persona favorita, importante y que siempre voy a querer a mi lado. Te amo y nuevamente feliz 9no mes amor.</p>
+              <p>Con todo el amor del mundo (asi de grande como tu ort) Igna,</p>
+              <p class="signature">Te amo mucho ✨</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Pensado para mi gordis rosa pastel, machalate, taylor, sabrina, cofi pink 🎀</p>
+  </main>
+
+  <script>
+    const card = document.querySelector('#carta');
+    const button = document.querySelector('#openLetter');
+    const content = document.querySelector('#contenido-carta');
+
+    button.addEventListener('click', () => {
+      const isOpen = card.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(isOpen));
+      button.querySelector('.button-text').textContent = isOpen ? 'Cerrar cartita' : 'Abrir cartita';
+      if (isOpen) {
+        setTimeout(() => content.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 150);
+      }
+    });
+  </script>
+</body>
+</html>
